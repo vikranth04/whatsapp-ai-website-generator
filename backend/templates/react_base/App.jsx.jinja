@@ -1,0 +1,154 @@
+import React, { useState } from 'react';
+import {
+  Sparkles, Menu, X, ArrowRight, CheckCircle,
+  MapPin, Phone, Mail, Instagram, Twitter
+} from 'lucide-react';
+
+const App = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [formSubmitted, setFormSubmitted] = useState(false);
+
+  const handleForm = (e) => {
+    e.preventDefault();
+    setFormSubmitted(true);
+  };
+
+  return (
+    <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-primary/20">
+      {/* Dynamic Navbar */}
+      <nav className="fixed w-full z-50 bg-white/80 backdrop-blur-xl border-b border-slate-100">
+        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Sparkles className="text-secondary w-6 h-6" />
+            <span className="font-bold text-xl tracking-tight text-primary">{{ business_name }}</span>
+          </div>
+
+          {/* Desktop Links */}
+          <div className="hidden md:flex gap-8 text-sm font-medium">
+            {% for section in sections %}
+            <a href="#{{ section | lower | replace(' ', '-') }}" className="hover:text-secondary transition-colors">{{ section }}</a>
+            {% endfor %}
+          </div>
+
+          <button 
+            className="md:hidden p-2"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            {isMenuOpen ? <X /> : <Menu />}
+          </button>
+        </div>
+
+        {/* Mobile Menu */}
+        {isMenuOpen && (
+          <div className="md:hidden bg-white border-b border-slate-100 p-6 flex flex-col gap-4 animate-in slide-in-from-top duration-300">
+            {% for section in sections %}
+            <a href="#{{ section | lower | replace(' ', '-') }}" onClick={() => setIsMenuOpen(false)} className="text-lg font-semibold">{{ section }}</a>
+            {% endfor %}
+          </div>
+        )}
+      </nav>
+
+      {/* Hero Section */}
+      <section id="hero" className="pt-40 pb-20 px-6">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+          <div className="space-y-8">
+            <h1 className="text-6xl md:text-8xl font-black leading-[0.9] tracking-tighter">
+              {{ content.hero_heading }}
+            </h1>
+            <p className="text-xl text-slate-500 max-w-lg leading-relaxed">
+              {{ content.hero_description }}
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <button className="bg-primary text-white px-8 py-5 rounded-2xl font-bold hover:scale-105 transition-all shadow-2xl flex items-center gap-2">
+                {{ content.cta_text }}
+                <ArrowRight className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+          <div className="relative group">
+            <div className="absolute -inset-4 bg-gradient-to-tr from-primary to-secondary rounded-[3rem] blur-3xl opacity-20 group-hover:opacity-40 transition-opacity"></div>
+            <img
+              src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800"
+              className="relative rounded-[2.5rem] shadow-2xl w-full object-cover aspect-[4/5] md:aspect-square"
+              alt="Brand Visual"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Dynamic Features Section */}
+      <section id="features" className="py-32 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
+            <div className="max-w-2xl">
+              <span className="text-secondary font-bold tracking-widest uppercase text-sm mb-4 block underline decoration-4 decoration-primary/20 underline-offset-8">Our Core Values</span>
+              <h2 className="text-4xl md:text-6xl font-black tracking-tight">Professional. Smart. Efficient.</h2>
+            </div>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8">
+            {% for feature in features %}
+            <div className="group p-10 bg-white rounded-[2.5rem] shadow-sm hover:shadow-2xl transition-all border border-slate-100 relative overflow-hidden">
+               <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-bl-full translate-x-8 -translate-y-8 group-hover:translate-x-0 group-hover:translate-y-0 transition-transform"></div>
+               <h3 className="font-black text-2xl mb-4 text-primary leading-none">{{ feature }}</h3>
+               <p className="text-slate-500 leading-relaxed">Dedicated excellence provided by {{ business_name }} to ensure your satisfaction and success.</p>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      {/* Dynamic Contact/Form Section */}
+      <section id="contact" className="py-32 px-6">
+        <div className="max-w-7xl mx-auto bg-primary rounded-[3.5rem] p-8 md:p-20 flex flex-col lg:flex-row gap-20 overflow-hidden relative">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+
+          <div className="lg:w-1/2 text-white relative z-10">
+            <h2 className="text-4xl md:text-6xl font-black mb-8 leading-tight">Ready to start with {{ business_name }}?</h2>
+            <div className="space-y-6 opacity-80">
+              <div className="flex items-center gap-4 text-xl"><MapPin /> 123 Innovation Drive, Tech City</div>
+              <div className="flex items-center gap-4 text-xl"><Phone /> +1 (555) 000-AI-BOT</div>
+              <div className="flex items-center gap-4 text-xl"><Mail /> hello@ai-gen.com</div>
+            </div>
+          </div>
+
+          <div className="lg:w-1/2 bg-white rounded-[2rem] p-8 md:p-12 shadow-2xl relative z-10">
+            {formSubmitted ? (
+              <div className="h-full flex flex-col items-center justify-center text-center py-10 animate-in zoom-in duration-500">
+                <CheckCircle className="w-20 h-20 text-green-500 mb-6" />
+                <h3 className="text-3xl font-black mb-2">Message Sent!</h3>
+                <p className="text-slate-500">The team at {{ business_name }} will get back to you shortly.</p>
+              </div>
+            ) : (
+              <form onSubmit={handleForm} className="space-y-6">
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">Full Name</label>
+                  <input type="text" required className="w-full bg-slate-50 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary transition-all" placeholder="Enter your name" />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">Email Address</label>
+                  <input type="email" required className="w-full bg-slate-50 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary transition-all" placeholder="name@email.com" />
+                </div>
+                <button type="submit" className="w-full bg-secondary text-white py-5 rounded-2xl font-black text-lg hover:shadow-xl active:scale-[0.98] transition-all">
+                  Send Message
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-20 border-t border-slate-100 text-center">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex justify-center gap-6 mb-10">
+            <Instagram className="text-slate-400 hover:text-primary transition-colors cursor-pointer" />
+            <Twitter className="text-slate-400 hover:text-primary transition-colors cursor-pointer" />
+          </div>
+          <p className="text-slate-400 text-sm font-medium">© 2024 {{ business_name }}. All rights reserved. Generated by WhatsApp AI.</p>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;

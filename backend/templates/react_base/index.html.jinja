@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ business_name }} | {{ website_type | capitalize }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .gradient-bg { background: linear-gradient(135deg, {{ colors[0] }} 0%, {{ colors[1] }} 100%); }
+        .text-primary { color: {{ colors[0] }}; }
+        .bg-primary { background-color: {{ colors[0] }}; }
+        .border-primary { border-color: {{ colors[0] }}; }
+        .animate-fade-up { animation: fadeUp 0.8s ease-out forwards; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-900 overflow-x-hidden">
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-xl border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i data-lucide="sparkles" class="text-primary w-6 h-6"></i>
+                <span class="font-bold text-xl tracking-tighter">{{ business_name }}</span>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex gap-8 text-sm font-semibold text-slate-600">
+                {% for section in sections %}
+                <a href="#{{ section | lower | replace(' ', '-') }}" class="hover:text-primary transition-colors">{{ section }}</a>
+                {% endfor %}
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button id="menu-btn" class="md:hidden p-2 text-slate-600"><i data-lucide="menu"></i></button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b p-6 flex flex-col gap-4 animate-fade-up">
+            {% for section in sections %}
+            <a href="#{{ section | lower | replace(' ', '-') }}" class="text-lg font-bold">{{ section }}</a>
+            {% endfor %}
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="hero" class="pt-40 pb-20 px-6 max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+        <div class="animate-fade-up">
+            <h1 class="text-6xl md:text-8xl font-black leading-[0.9] tracking-tighter mb-8">
+                {{ content.hero_heading }}
+            </h1>
+            <p class="text-xl text-slate-500 mb-10 leading-relaxed max-w-lg">
+                {{ content.hero_description }}
+            </p>
+            <button class="bg-primary text-white px-8 py-5 rounded-2xl font-bold hover:scale-105 transition-all shadow-2xl flex items-center gap-3">
+                {{ content.cta_text }} <i data-lucide="arrow-right"></i>
+            </button>
+        </div>
+        <div class="relative group animate-fade-up" style="animation-delay: 0.2s">
+            <div class="absolute -inset-4 gradient-bg rounded-[3.5rem] blur-3xl opacity-10 group-hover:opacity-30 transition-opacity"></div>
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800"
+                 class="relative rounded-[3rem] shadow-2xl w-full aspect-square object-cover border border-white/50">
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="py-32 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl md:text-6xl font-black tracking-tight mb-20">Why Choose Us</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                {% for feature in features %}
+                <div class="p-10 bg-white rounded-[2.5rem] shadow-sm hover:shadow-xl transition-all border border-slate-100 group">
+                    <div class="w-14 h-14 bg-primary/5 text-primary rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="check-circle"></i>
+                    </div>
+                    <h3 class="font-black text-2xl mb-4 leading-none">{{ feature }}</h3>
+                    <p class="text-slate-500 leading-relaxed text-sm">Experience the excellence of {{ business_name }} through our specialized services.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="bg-slate-900 rounded-[4rem] p-10 md:p-20 text-white flex flex-col md:flex-row gap-16 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-96 h-96 gradient-bg rounded-full blur-3xl opacity-20 -translate-y-1/2 translate-x-1/2"></div>
+
+            <div class="md:w-1/2 relative z-10">
+                <h2 class="text-5xl font-black mb-8">Ready to Connect?</h2>
+                <div class="space-y-6 opacity-60">
+                    <div class="flex items-center gap-4 text-xl"><i data-lucide="map-pin"></i> Innovation Hub, Silicon Valley</div>
+                    <div class="flex items-center gap-4 text-xl"><i data-lucide="phone"></i> +1 (555) 000-AI-BOT</div>
+                </div>
+            </div>
+
+            <div class="md:w-1/2 bg-white rounded-[2.5rem] p-8 md:p-12 text-slate-900 relative z-10">
+                <form id="contact-form" class="space-y-6">
+                    <input type="text" placeholder="Your Name" required class="w-full bg-slate-50 border-none rounded-xl p-5 focus:ring-2 focus:ring-primary transition-all">
+                    <input type="email" placeholder="Email Address" required class="w-full bg-slate-50 border-none rounded-xl p-5 focus:ring-2 focus:ring-primary transition-all">
+                    <button type="submit" class="w-full bg-primary text-white py-5 rounded-2xl font-black text-xl hover:shadow-xl active:scale-95 transition-all">Send Message</button>
+                </form>
+                <div id="form-success" class="hidden text-center py-10">
+                    <i data-lucide="check-circle" class="w-16 h-16 text-green-500 mx-auto mb-4"></i>
+                    <h3 class="text-2xl font-black">Message Sent!</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 text-center border-t border-slate-100">
+        <p class="text-slate-400 font-medium italic">© 2024 {{ business_name }}. Generated by WhatsApp AI.</p>
+    </footer>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Form Handling
+        const form = document.getElementById('contact-form');
+        const success = document.getElementById('form-success');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            form.classList.add('hidden');
+            success.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>

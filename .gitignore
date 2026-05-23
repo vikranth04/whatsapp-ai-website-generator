@@ -1,0 +1,32 @@
+# Environments
+.env
+.venv
+venv/
+env/
+
+# Dependencies
+node_modules/
+package-lock.json
+
+# WhatsApp Bot Session
+session_auth/
+qr.png
+
+# Generated Sites & Temporary Files
+generated_sites/
+backend/generated_sites/
+temp_*
+*.log
+
+# IDE Files
+.idea/
+.vscode/
+*.iml
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Build Outputs
+dist/
+build/
