@@ -1,75 +1,62 @@
-# WhatsApp AI Website Generator 🚀
+# WA-AI Website Factory 🚀
 
-An automated AI-powered system that accepts website requests via WhatsApp and delivers fully deployed, production-ready websites in under 60 seconds.
+## What This Does
+WA-AI Website Factory is an end-to-end automation tool that turns a simple WhatsApp voice or text message into a live, professional website in under 60 seconds. It uses Google's Gemini AI to understand business requirements, generates a modern responsive React-style site, and instantly deploys it to the global internet via Netlify.
 
-## 🌟 Overview
-This project bridges the gap between a simple chat interface and professional web development. By simply messaging a description of a business to a WhatsApp bot, the system:
-1. **Extracts Requirements**: Uses Gemini AI to understand the business type, theme, and sections.
-2. **Generates Code**: Programmatically builds a responsive HTML5 + Tailwind CSS project.
-3. **Automates Deployment**: Build-free deployment instantly to Netlify.
-4. **Delivers Results**: Sends the live hosted URL back to the user on WhatsApp.
+## Tech Stack
+- **AI Engine:** Google Gemini Pro/Flash (Advanced content extraction)
+- **WhatsApp Bridge:** Node.js + @whiskeysockets/baileys
+- **Backend API:** Python + FastAPI (Unified system)
+- **Deployment:** Netlify CLI (Automated cloud hosting)
+- **Templating:** Jinja2 (Dynamic HTML/Tailwind generation)
+- **Visuals:** Unsplash API (Context-aware imagery)
 
----
-
-## 🏗️ Architecture
-- **WhatsApp Bot (Node.js/Baileys)**: Handles real-time messaging and authentication.
-- **FastAPI Backend (Python)**: Orchestrates the AI logic and deployment pipeline.
-- **AI Engine (Gemini Pro)**: Processes natural language into structured JSON.
-- **Instant Deployer**: Integrated Netlify CLI for zero-build static hosting.
-
----
-
-## 🚀 Setup Instructions
-
-### 1. Prerequisites
-- **Node.js** (v18+)
-- **Python** (v3.9+)
-- **Netlify Account** (Free tier)
-
-### 2. Installation
-1. **Clone the repo**
-2. **Backend Setup**:
+## Installation
+1. **Clone the Repo:**
+   ```bash
+   git clone [your-repo-url]
+   cd INTERN
+   ```
+2. **Setup Python Environment:**
    ```bash
    cd backend
    python -m venv venv
    .\venv\Scripts\activate
    pip install -r requirements.txt
-   cp .env.example .env # Add your keys here
+   cd ..
    ```
-3. **Bot Setup**:
+3. **Setup Node Dependencies:**
    ```bash
-   cd whatsapp-bot
    npm install
    ```
 
-### 3. Running the System
-1. **Start Backend**: `uvicorn main:app --reload`
-2. **Start Bot**: `node bot.js` (Scan the QR code in terminal)
+## Environment Variables
+Create a `.env` file in the root directory with the following:
+- `GEMINI_API_KEY`: Your Google AI Studio key.
+- `NETLIFY_AUTH_TOKEN`: Your Netlify Personal Access Token (for cloud deployment).
+- `PROJECT_NAME`: "WA-AI Website Factory"
 
----
+## How to Run
+### 1. Start the Unified Engine (Terminal 1)
+```powershell
+.\backend\venv\Scripts\python.exe main.py
+```
+### 2. Start the WhatsApp Bot (Terminal 2)
+```powershell
+node src/whatsapp/bot.js
+```
 
-## 📝 Testing Scenarios
-- **Restaurant**: "Create a pizza shop website called 'Mama Mia' with a warm red theme."
-- **Portfolio**: "Build a clean portfolio for a software engineer named Vikranth."
-- **SaaS**: "Generate a landing page for an AI startup with dark mode and neon green accents."
+## Testing
+1. Open WhatsApp on your phone.
+2. Go to your **"Message Yourself"** chat.
+3. Send a prompt like: *"Create a gym website called Iron Pulse with a black and gold theme."*
+4. Wait for the instant acknowledgment and the final blue clickable Netlify link!
 
----
+## Limitations
+- **Gemini Free Tier:** May hit rate limits if too many prompts are sent in 1 minute (handled by our smart fallback).
+- **Static Templates:** Current version uses a highly dynamic master template; future versions will support multiple layout architectures.
 
-## 🛠️ Tech Stack Justification
-- **FastAPI**: Chosen for its high performance and native support for Pydantic (data validation).
-- **Baileys**: Used for WhatsApp integration because it is open-source and doesn't require the restrictive WhatsApp Business API approval.
-- **Tailwind CSS (CDN)**: Optimized for "No-Build" deployment, allowing websites to go live in seconds rather than minutes.
-
----
-
-## ⚠️ Known Limitations
-- The system currently generates single-page landing pages.
-- Deployment requires a valid Netlify Personal Access Token.
-
-## 🔮 Future Improvements
-- **Voice Support**: Implement Whisper API to transcribe voice notes into prompts.
-- **Editing Mode**: Allow users to reply "Make the header blue" to modify existing sites.
-- **Template Library**: Add more diverse UI layouts for different industries.
-
----
-Built as part of the **ElevateBox Internship Screening Task**. 🚀
+## Future Improvements
+- **Interactive Editing:** Allow users to reply "Change color to red" to update the live site.
+- **Domain Mapping:** Connect custom .com domains automatically.
+- **Multi-Page Support:** Generate full multi-page sites (About, Services, Blog) from a single prompt.

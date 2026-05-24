@@ -1,0 +1,12 @@
+{
+  "name": "wa-ai-generator-unified",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Unified AI Website Generator with WhatsApp Integration",
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.6.0",
+    "axios": "^1.6.7",
+    "pino": "^8.19.0",
+    "qrcode-terminal": "^0.12.0"
+  }
+}

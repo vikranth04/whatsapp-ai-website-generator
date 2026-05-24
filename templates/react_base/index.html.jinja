@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ business_name }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .gradient-bg { background: linear-gradient(135deg, {{ colors[0] }} 0%, {{ colors[1] }} 100%); }
+        .text-primary { color: {{ colors[0] }}; }
+        .bg-primary { background-color: {{ colors[1] if colors[1] else colors[0] }}; }
+    </style>
+</head>
+<body class="bg-white text-slate-900 overflow-x-hidden">
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md p-6 flex justify-between items-center border-b">
+        <span class="font-black text-2xl tracking-tighter">{{ business_name }}</span>
+        <div class="hidden md:flex gap-6">{% for s in sections %}<a href="#{{s}}" class="text-sm font-bold uppercase tracking-widest hover:text-blue-500 transition-colors">{{s}}</a>{% endfor %}</div>
+    </nav>
+
+    <section id="Hero" class="py-24 px-6 max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+        <div class="animate-in fade-in slide-in-from-left duration-700">
+            <h1 class="text-6xl md:text-8xl font-black mb-8 leading-[0.9] tracking-tighter">{{ content.hero_heading }}</h1>
+            <p class="text-xl text-slate-500 mb-10 leading-relaxed">{{ content.hero_description }}</p>
+            <button class="bg-primary text-white px-10 py-5 rounded-2xl font-black text-lg shadow-2xl hover:scale-105 active:scale-95 transition-all">{{ content.cta_text }}</button>
+        </div>
+        <div class="relative">
+            <div class="absolute -inset-4 bg-primary/20 rounded-[3rem] blur-3xl"></div>
+            {% set img_map = {'Fitness': 'workout', 'Wellness': 'wellness', 'Dining': 'chef', 'SaaS': 'technology', 'Portfolio': 'studio'} %}
+            {% set query = img_map.get(website_type, 'business') %}
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=800&q={{ query }}" class="relative rounded-[2.5rem] shadow-2xl w-full aspect-square object-cover">
+        </div>
+    </section>
+
+    <section id="Features" class="py-32 bg-slate-50 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-black mb-20 tracking-tight">Our Core Strength</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                {% for feature in features %}
+                <div class="bg-white p-10 rounded-[2rem] shadow-sm hover:shadow-xl transition-all border border-slate-100">
+                    <div class="w-12 h-12 bg-primary/10 text-primary rounded-xl flex items-center justify-center mb-6"><i data-lucide="zap"></i></div>
+                    <h3 class="font-black text-2xl mb-4 tracking-tight">{{ feature }}</h3>
+                    <p class="text-slate-500">Premium quality and dedicated support for every client at {{ business_name }}.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section id="About" class="py-32 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-5xl font-black mb-10 tracking-tight">The Story</h2>
+            <p class="text-2xl text-slate-600 leading-relaxed italic">"{{ content.about_text }}"</p>
+        </div>
+    </section>
+
+    <footer class="py-20 text-center border-t border-slate-100 bg-slate-50">
+        <p class="font-bold text-slate-400">© 2024 {{ business_name }}. Powered by WA-AI.</p>
+    </footer>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>

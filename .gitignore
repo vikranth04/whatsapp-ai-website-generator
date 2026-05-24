@@ -1,32 +1,41 @@
-# Environments
+# Environments & Keys
 .env
-.venv
+.env.local
+.venv/
 venv/
 env/
+backend/venv/
+whatsapp-bot/node_modules/
+frontend/node_modules/
+frontend/dist/
 
-# Dependencies
+# Node.js
 node_modules/
+npm-debug.log*
 package-lock.json
 
-# WhatsApp Bot Session
+# WhatsApp Authentication & Sessions
 session_auth/
+whatsapp-bot/session_auth/
 qr.png
 
-# Generated Sites & Temporary Files
+# Generated Output & Logs
 generated_sites/
 backend/generated_sites/
-temp_*
+server.log
+frontend/frontend.log
 *.log
 
-# IDE Files
+# IDE & Project Files
 .idea/
 .vscode/
 *.iml
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
 
-# Python
+# Python Cache
 __pycache__/
 *.py[cod]
-
-# Build Outputs
-dist/
-build/
+*$py.class

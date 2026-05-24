@@ -1,86 +1,92 @@
 import {
     makeWASocket,
     useMultiFileAuthState,
-    DisconnectReason,
     fetchLatestBaileysVersion
 } from '@whiskeysockets/baileys';
 import qrcode from 'qrcode-terminal';
 import axios from 'axios';
 import pino from 'pino';
 
-const BACKEND_URL = 'https://your-project.up.railway.app/api/generate-site';
+const BACKEND_URL = 'http://127.0.0.1:8000/api/generate-site';
 let isRunning = false;
 
+console.log('🚀 [START] Bot script is initializing...');
+
 async function startBot() {
-    const { state, saveCreds } = await useMultiFileAuthState('session_auth');
-    const { version } = await fetchLatestBaileysVersion();
+    try {
+        console.log('📂 [1/4] Loading authentication files...');
+        const { state, saveCreds } = await useMultiFileAuthState('session_auth');
 
-    const sock = makeWASocket({
-        version,
-        auth: state,
-        logger: pino({ level: 'silent' }),
-        printQRInTerminal: false,
-        browser: ['WA-AI Website Factory', 'Chrome', '1.0.0']
-    });
+        console.log('🌐 [2/4] Fetching latest WhatsApp server version...');
+        const { version } = await fetchLatestBaileysVersion();
+        console.log(`✅ Version: ${version.join('.')}`);
 
-    sock.ev.on("creds.update", saveCreds);
+        console.log('⚡ [3/4] Opening connection to WhatsApp...');
+        const sock = makeWASocket({
+            version,
+            auth: state,
+            logger: pino({ level: 'error' }), // Show library errors
+            printQRInTerminal: true,
+            browser: ['WA-AI Assistant', 'Chrome', '1.0.0']
+        });
 
-    sock.ev.on('connection.update', (update) => {
-        const { connection, qr } = update;
-        if (qr) qrcode.generate(qr, { small: true });
-        if (connection === 'open') console.log('\n✨ ✅ BOT ONLINE ✨\n');
-    });
+        sock.ev.on("creds.update", saveCreds);
 
-    sock.ev.on("messages.upsert", async ({ messages }) => {
-        try {
-            const msg = messages[0];
-            if (!msg.message || !msg.key.fromMe) return;
-            if (isRunning) return;
+        sock.ev.on('connection.update', (update) => {
+            const { connection, lastDisconnect, qr } = update;
+            console.log('📡 [STATUS] Connection update:', connection || 'QR pending');
 
-            const text = msg.message.conversation || msg.message.extendedTextMessage?.text || "";
-            if (!text || text.length < 5) return;
-
-            // LOOP PREVENTION: Ignore any bot status messages
-            const lowerText = text.toLowerCase();
-            if (text.startsWith("⏳") || text.startsWith("✅") || lowerText.includes("wa-ai") || lowerText.includes("published")) {
-                return;
+            if (qr) {
+                console.log('📲 QR CODE DETECTED! SCAN NOW:');
+                qrcode.generate(qr, { small: true });
             }
 
-            console.log(`🚀 PROCESSING PROMPT: ${text}`);
-            isRunning = true;
+            if (connection === 'open') {
+                console.log('\n✨ ✅ SUCCESS: BOT IS NOW LIVE! ✨\n');
+            }
 
-            const sender = msg.key.remoteJid;
+            if (connection === 'close') {
+                console.log('🔌 Connection closed. Reason:', lastDisconnect?.error?.message || 'Unknown');
+                startBot();
+            }
+        });
 
-            // 1. Send status
-            await sock.sendMessage(sender, {
-                text: "⏳ *WA-AI:* Designing your website and publishing to the cloud. \nPlease wait 45 seconds..."
-            });
+        sock.ev.on("messages.upsert", async ({ messages }) => {
+            try {
+                const msg = messages[0];
+                if (!msg.message || !msg.key.fromMe) return;
+                if (isRunning) return;
 
-            // 2. Call backend
-            const response = await axios.post(BACKEND_URL, { prompt: text });
-            const data = response.data;
+                const text = msg.message.conversation || msg.message.extendedTextMessage?.text || "";
+                if (!text || text.length < 5) return;
 
-            // 3. Final Result
-            if (data.live_url) {
-                const isCloud = data.live_url.startsWith('https://');
+                // Stop loop
+                if (text.startsWith("⏳") || text.startsWith("✅") || text.includes("WA-AI:")) return;
 
-                if (isCloud) {
-                    // THE PROFESSIONAL BLUE LINK REPLY
-                    const successReply = `✅ *Website Generated Successfully!* \n\n🌐 *YOUR LIVE URL:* \n${data.live_url}\n\n🚀 *Note:* Click the link above to view your website on any device!`;
-                    await sock.sendMessage(sender, { text: successReply });
-                } else {
-                    // FALLBACK if Netlify still fails
-                    const fallbackReply = `⚠️ *Local Version Ready:* \n${data.live_url}\n\n❌ *Cloud Deployment Error:* Could not reach Netlify. Please check Terminal 1 for the real error logs.`;
-                    await sock.sendMessage(sender, { text: fallbackReply });
+                console.log(`📩 PROMPT RECEIVED: ${text}`);
+                isRunning = true;
+                const sender = msg.key.remoteJid;
+
+                await sock.sendMessage(sender, { text: "⏳ *WA-AI:* Designing and Deploying now..." });
+                const response = await axios.post(BACKEND_URL, { prompt: text });
+
+                if (response.data.live_url) {
+                    const replyText = `✅ *Website Generated!* \n\n🔗 *LIVE LINK:*\n${response.data.live_url}\n\n🚀 Click to view your site!`;
+                    await sock.sendMessage(sender, { text: replyText });
                 }
+            } catch (err) {
+                console.error("❌ Message Error:", err.message);
+            } finally {
+                isRunning = false;
             }
+        });
 
-        } catch (error) {
-            console.error("❌ ERROR:", error.message);
-        } finally {
-            isRunning = false;
-        }
-    });
+    } catch (err) {
+        console.error('❌ FATAL STARTUP ERROR:', err);
+    }
 }
+
+// Keep process alive if it tries to exit
+setInterval(() => {}, 1000);
 
 startBot();
