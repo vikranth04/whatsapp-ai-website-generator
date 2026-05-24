@@ -1,9 +1,0 @@
-fastapi
-uvicorn
-pydantic
-google-genai
-python-dotenv
-pydantic-settings
-tenacity
-jinja2
-python-multipart
